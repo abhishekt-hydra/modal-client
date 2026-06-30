@@ -43,6 +43,12 @@ defmodule Modal.Client do
     end
   end
 
+  @doc "Resolve an environment override against the client default."
+  @spec environment_name(t(), String.t() | nil) :: String.t()
+  def environment_name(%__MODULE__{config: config}, override \\ nil) do
+    override || config.environment || ""
+  end
+
   @doc "Close the underlying gRPC channel."
   @spec close(t()) :: :ok | {:error, term()}
   def close(%__MODULE__{channel: channel}) do
