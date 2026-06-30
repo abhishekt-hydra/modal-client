@@ -27,7 +27,8 @@ defmodule Modal.MixProject do
       {:protobuf, "~> 0.17"},
       {:req, "~> 0.6"},
       {:toml, "~> 0.7"},
-      {:castore, "~> 1.0"}
+      {:castore, "~> 1.0"},
+      {:cbor, "~> 1.0"}
     ]
   end
 end
