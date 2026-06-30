@@ -82,7 +82,7 @@ defmodule Modal.Client do
       uri.scheme in ["http", "https"] and is_binary(uri.host) ->
         secure? = uri.scheme == "https"
         port = uri.port || if(secure?, do: 443, else: 80)
-        {:ok, "dns://#{uri.host}:#{port}", secure?}
+        {:ok, "#{uri.host}:#{port}", secure?}
 
       uri.scheme == nil and is_binary(uri.path) and uri.path != "" ->
         {:ok, uri.path, false}

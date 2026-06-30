@@ -1,12 +1,12 @@
 defmodule Modal.ClientTest do
   use ExUnit.Case, async: false
 
-  test "grpc_target converts http URLs to dns targets" do
+  test "grpc_target converts http URLs to host-port targets" do
     assert Modal.Client.grpc_target("https://api.modal.com") ==
-             {:ok, "dns://api.modal.com:443", true}
+             {:ok, "api.modal.com:443", true}
 
     assert Modal.Client.grpc_target("http://localhost:50051") ==
-             {:ok, "dns://localhost:50051", false}
+             {:ok, "localhost:50051", false}
   end
 
   test "from_env returns missing credentials before connecting" do
