@@ -11,6 +11,51 @@ Transport model from existing SDKs:
 
 We plan to use `Req` for ordinary HTTPS work, especially blob upload/download. gRPC needs separate evaluation because gRPC requires HTTP/2, binary protobuf framing, and response trailers.
 
+
+## Current implementation status
+
+Last updated: 2026-06-30.
+
+### Done
+
+- **v0.1 Client bootstrap and health check** — implemented in `103eda25` and live-fixed in `d8b2f288`.
+  - `Modal.Client.from_env/0`
+  - `Modal.Client.hello/1`
+  - config loading from env and `~/.modal.toml`
+  - gRPC/protobuf setup with `grpc` + Mint adapter
+  - TLS verification through `castore`
+- **v0.2 Function lookup** — implemented in `d8a8b1b4`.
+  - `Modal.Function.from_name/4`
+  - hydrated function handle with `function_id` and handle metadata
+  - live lookup verified against `example-get-started/square`
+- **v0.3 Synchronous small-payload function calls** — implemented in `269c0fb8`.
+  - `Modal.Function.remote/4`
+  - CBOR input encoding as `[args, kwargs]`
+  - `FunctionMap` + `FunctionGetOutputs`
+  - CBOR output decoding
+  - live call verified: `square.remote(42) -> {:ok, 1764}`
+
+### Pending / next
+
+- **v0.4 Blob fallback for large inputs/outputs**.
+  - `BlobCreate` / `BlobGet`
+  - presigned HTTPS upload/download via `Req`
+  - direct result support when `GenericResult.data_blob_id` is returned
+- Better error mapping from gRPC errors into Modal-specific Elixir errors.
+- Client retry/idempotency metadata equivalent to Python/JS.
+- Input-plane calls with `AuthTokenGet` and `AttemptStart`/`AttemptAwait`.
+- Async `spawn`/function-call handles.
+- Resource APIs and sandbox lifecycle.
+- Elixir app definition/deploy/runtime support.
+
+### Current limitations
+
+- Only deployed, CBOR-compatible functions can be called.
+- No blob inputs/outputs yet, so payloads must fit inline gRPC limits.
+- No input-plane optimization yet.
+- No retry-policy handling yet.
+- No Elixir-native app deploy flow yet.
+
 ## gRPC/HTTP client options from Hex
 
 Snapshot from Hex.pm on 2026-06-30.
