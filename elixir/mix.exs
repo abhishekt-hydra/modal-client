@@ -1,0 +1,33 @@
+defmodule Modal.MixProject do
+  use Mix.Project
+
+  def project do
+    [
+      app: :modal,
+      version: "0.1.0",
+      elixir: "~> 1.18",
+      start_permanent: Mix.env() == :prod,
+      deps: deps(),
+      elixirc_paths: elixirc_paths(Mix.env())
+    ]
+  end
+
+  def application do
+    [
+      extra_applications: [:logger, :ssl]
+    ]
+  end
+
+  defp elixirc_paths(:test), do: ["lib", "test/support"]
+  defp elixirc_paths(_), do: ["lib"]
+
+  defp deps do
+    [
+      {:grpc, "~> 1.0"},
+      {:protobuf, "~> 0.17"},
+      {:req, "~> 0.6"},
+      {:toml, "~> 0.7"},
+      {:castore, "~> 1.0"}
+    ]
+  end
+end
